@@ -4,18 +4,20 @@
 </picture>
 
 A macOS teleprompter overlay that listens to you read and scrolls the script to match your voice.
-It floats above every app, including full-screen ones, and is hidden from screen sharing and
-recordings that use ScreenCaptureKit. That covers Zoom, Google Meet, OBS, QuickTime and screenshots.
+It floats above every app, including full-screen ones, and asks macOS to keep it out of screen captures.
+In automated tests on macOS 15.7.4 it was hidden from ScreenCaptureKit captures (the path current Zoom,
+Google Meet in Chrome, OBS's default macOS source and QuickTime use) and from screenshots. Older streaming
+capture paths (`CGDisplayStream`, `AVCaptureScreenInput`, `screencapture -v`) still show it. Sharing in
+Zoom, Meet, QuickTime and OBS themselves has not been checked by hand yet.
 See [ProtectionTest/RESULTS.md](ProtectionTest/RESULTS.md) for what was tested and the known gaps.
 
 ## Why I built this
 
 I was working on an assignment and also wanted to practice presenting and interviewing. I wanted a
 teleprompter so I didn't have to keep my notes cluttering my screen while I presented or shared it.
-With how powerful Opus is, I decided to build my own.
 
-When I looked online, the teleprompters I found were either insufficient or wanted me to pay. It's
-insane how powerful Opus is: I built this whole app with Claude Code using Claude Opus.
+When I looked online, the teleprompters I found were either insufficient or wanted me to pay, so I
+built my own, with Claude Code using Claude Opus.
 
 ## Screenshots
 
@@ -189,6 +191,8 @@ Turn on **Settings → Show latency stats** to see live numbers on the overlay:
 
 ## Known limitations
 
+- Still to verify: screen sharing in Zoom, Google Meet, QuickTime and OBS, checked by hand with
+  `make protection-hold` (steps in [RESULTS.md](ProtectionTest/RESULTS.md)), and a full uninterrupted latency run.
 - Capture protection doesn't cover legacy `CGDisplayStream`/`AVCaptureScreenInput` recorders or
   `screencapture -v`. Use ⌃⌥H if you're unsure. Re-run `make protection-test` after macOS updates.
 - The overlay window still appears by name in SCK "share a window" pickers. Its content captures as blank.
